@@ -1,8 +1,6 @@
 Il progetto è stato sviluppato da Matteo Jacopo Lingua (20050148) mediante npm da terminale Powershell e Visual Studio Code.
-Ho scritto questa documentazione per poter eseguire il progetto sulla propria macchina.
+Ho scritto questa documentazione per guidare l' esecuzione del progetto sulla propria macchina.
 
-Ho realizzato un video a partire da una presentazione powerpoint per spiegare al meglio le scelte progettuali
-Link al video yt: https://youtu.be/hNivZJyMQ3w
 
 INSTALLAZIONE AMBIENTE:
 
