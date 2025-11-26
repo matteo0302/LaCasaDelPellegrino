@@ -1,0 +1,32 @@
+body{
+    font-family: Arial,sans-serif;
+    background-color: #f8f9fa;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  
+.card-body {
+    flex-grow: 1; /* Occupa lo spazio disponibile */
+}
+
+.card-footer {
+  height: 160px; /* Altezza del footer */
+  display: flex;
+  overflow: hidden; /* Nasconde eventuali parti eccedenti dell'immagine */
+  padding: 0; /* Rimuove i bordi superiori e laterali */
+}
+
+.card-footer img {
+  width: 100%; /* L'immagine si adatta alla larghezza del contenitore */
+  height: 100%; /* L'immagine si adatta all'altezza del contenitore */
+  object-fit: cover; /* Assicura che l'immagine riempia il contenitore, ritagliando l'immagine se necessario */
+}
+
+  
+  
+  

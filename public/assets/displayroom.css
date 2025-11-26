@@ -1,0 +1,36 @@
+    .row.bg-light {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    }
+    
+    .row.bg-light .col-sm-3 img {
+    max-width: 100%;
+    border-radius: 8px;
+    }
+    
+    h4 {
+    font-size: 1.4rem;
+    color: 	#484825;
+    }
+    
+    p {
+    font-size: 1rem;
+    color: #333;
+    }
+    
+    p i {
+    font-size: 1.2rem;
+    color: 	#6464C4; /* Colore delle icone */
+    }
+    
+    p span.text-secondary {
+    font-size: 0.95rem;
+    color: #6c757d;
+    }
+    
+    .shadow-sm {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .background {
+        background-color: #f7f7f7;
+    }

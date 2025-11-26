@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - La Casa del pellegrino</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel=stylesheet type="text/css" href="assets/style.css">     
+    <link rel=stylesheet type="text/css" href="assets/login.css"> 
+    
+</head>
+<body>
+    <div class="card">
+        <div class="card-header text-center">
+            <h2>Registrati</h2>
+        </div>
+        <div class="card-body">
+            <form id="form-register" method="POST" action="/api/register" >
+                <div class="form-group">
+                    <label for="CognomeU">Cognome</label>
+                    <input type="text" class="form-control" id="surname" name="surname" placeholder="Inserire il cognome" required>
+                </div>
+                <div class="form-group">
+                    <label for="NomeU">Nome</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Inserire il nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="text">Comune di residenza</label>
+                    <input type="text" class="form-control" id="residence" name="residenza" placeholder="Inserisci il comune" required>
+                </div>
+                <div class="form-group">
+                    <label for="text">Username</label>
+                    <input type="email" class="form-control" id="rusername" name="username" placeholder="Inserisci email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="rpassword" name="password" placeholder="Inserisci la password" required>
+                </div>
+                
+                <div class="text-center">
+                <button type="submit" class="btn btn-success">Register</button>
+                </div>
+               
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/js/register.js"></script>
+</body>
+</html>

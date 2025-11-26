@@ -1,0 +1,12 @@
+body {
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card {
+    margin-top: 5vh;
+    width: 100%;
+    max-width: 400px;
+    border: none;
+}

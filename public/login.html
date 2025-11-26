@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - La Casa del pellegrino</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel=stylesheet type="text/css" href="assets/style.css">     
+    <link rel=stylesheet type="text/css" href="assets/login.css"> 
+
+</head>
+<body>
+    <a href="/" class="text-primary cursor-pointer back-btn" style="font-family: 'Mahari', sans-serif; cursor: pointer;">
+        &larr; Torna alla home
+    </a>
+    <div class="card">
+        <div class="card-header text-center">
+            <h2>Login</h2>
+        </div>
+        <div class="card-body">
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="email">Username</label>
+                    <input type="email" class="form-control" id="email" placeholder="Inserisci email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Password">
+                </div>
+                <div class="text-center">
+                <button type="submit" class="btn btn-success">Login</button>
+                </div>
+                <div class="form-text text-center mt-3">
+                    <p>Non sei ancora registrato?<a href="/registrati">Registrati</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

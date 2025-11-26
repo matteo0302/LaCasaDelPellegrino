@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Admin</title>
+    <!--BOOSTRAP CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel=stylesheet type="text/css" href="../assets/style.css">
+    <link rel="stylesheet" type="text/css" href="../assets/reservedarea.css">
+    <!--BOOSTRAP SCRIPT-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!--BOOSTRAP ICONS IMPORT-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+</head>
+<body>
+  <%- include('partials/nav_top') %>
+    <div class="main-container">
+    <aside class="sidebar">
+            <h4>Il mio account</h4>
+            <ul class="list-group sidebar list-group-flush">
+              <li class="list-group-item">
+                  <a href="#" onclick="showSection('overview-section')" class="list-link">Panoramica</a>
+              </li>
+             
+            </ul>
+            <h4>Camere</h4>
+            <ul class="list-group sidebar list-group-flush">
+              <li class="list-group-item">
+                  <a href="#" onclick="showSection('avaliability-reservations')" class="list-link">Modifica disponibilità</a>
+              </li>
+              <li class="list-group-item">
+                  <a href="#" onclick="showSection('manage-rooms')" class="list-link">Aggiungi camere</a>
+              </li>
+            </ul>
+            <h4>Servizi</h4>
+            <ul class="list-group sidebar list-group-flush">
+              <li class="list-group-item">
+                <a href="#" onclick="showSection('servizi')" class="list-link">Gestisci servizi</a>
+              </li>
+            </ul>
+            
+            
+    </aside>
+
+    <main class="content">
+      <section id="overview-section">
+        <div class="container" id="results">
+        <h3>Bentornato, <%= user.name %>!</h3>
+        <form action="#">
+          <div class="row">
+          <div class="col-sm-9 d-flex justify-content-end">
+            <select name="mese" id="month" class=" styled-select me-2"> 
+              <option value="" disabled selected>Mese:</option>
+              <option value="01">Gennaio</option>
+              <option value="02">Febbraio</option>
+              <option value="03">Marzo</option>
+              <option value="04">Aprile</option>
+              <option value="05">Maggio</option>
+              <option value="06">Giugno</option>
+              <option value="07">Luglio</option>
+              <option value="08">Agosto</option>
+              <option value="09">Settembre</option>
+              <option value="10">Ottobre</option>
+              <option value="11">Novembre</option>
+              <option value="12">Dicembre</option>
+            </select>
+        
+          <input type="text" id="anno" placeholder="Anno:" class="styled-select">
+        </div>
+        <div class="col-sm-3">
+          <button type="button" class="btn color-button " onclick="getReservations()">Cerca Prenotazioni</button>
+        </div>
+        </div>
+        </form>
+        
+        
+          <% if (isCurrent){ %>
+          <% if (prenotazioni && prenotazioni.length > 0) { %>
+            <h3>In corso</h3>
+            <div class="row">
+            <% prenotazioni.forEach(prenotazione => { %>
+              <div class="col-sm-4">
+                <div class="card">
+                  <div class="card-header">
+                    <h2><%= prenotazione.namecamera%></h2>
+                    <h5>Prenotazione n.<%= prenotazione.idprenotazione %></h5>
+                  </div>
+                  <div class="card-body ms-1">
+                <span class="date-range">
+                  <b>Check-in:</b> <span class="change-date"><%= prenotazione.datachk_in %></span>
+                </span>
+                <span class="date-range ">
+                <b>Check-out:</b> <span class="change-date"><%= prenotazione.datachk_out %></span>
+                </span>
+                <span class="date-range">
+                  Stato pagamento: <span class="status-dot <%= prenotazione.pagato ? 'paid' : 'unpaid' %>"></span>
+                </span>
+                <div class="row mt-2">
+                  <div class="col-sm-12">
+                    <button id="openModalutente" type="button" class="btn color-button w-100">Dati Utente</btn>
+                        <!-- Finestra modale -->
+                        <div id="myModal" class="modal">
+                          <div class="modal-content">
+                            <span class="close">&times;</span>
+                            <p><b>Nome: </b> <%= prenotazione.name %></p>
+                            <p><b>Cognome: </b> <%= prenotazione.surname %></p>
+                            <p><b>Data di nascita:</b></p>
+                            <p><b>Comune di residenza: </b><%=prenotazione.residence %></p>
+                         </div>
+                        </div>
+                  </div>
+                  
+                  </div>
+                </div>
+              </div>
+              </div>
+            <% }) %>
+            </div>
+          <% } else { %>
+            <h5>In data odierna non hai nessuna prenotazione attiva</h5>
+          <% } %>
+          <% } else { %>
+            <% if (prenotazioni && prenotazioni.length > 0) { %>
+              <h4>Prenotazioni presenti nel periodo selezionato</h4>
+              <div class="card">
+                <div class="card-body scroll">
+              <% prenotazioni.forEach(prenotazione => { %>
+                <div class="row prenotazione">
+                  <h5>Prenotazione n.<%= prenotazione.idprenotazione %></h5>
+                  <span class="date-range">
+                    <b>Check-in: </b> <span class="change-date"> <%= prenotazione.datachk_in %> </span> - <b>Check-out: </b> <span class="change-date"> <%= prenotazione.datachk_out %> </span>
+                    <p>
+                    <b>Camera prenotata: </b><%= prenotazione.namecamera%>
+                    </p>
+                  </span>
+                  
+              </div>
+              <% }) %>
+            </div>
+          </div>
+            <% } else { %>
+              <p>Nessuna prenotazione trovata per il mese e anno selezionati.</p>
+            <% } %>
+            <% } %>
+        </div>
+        
+        
+        
+        
+        
+      </section>
+        
+      
+
+      <section id="avaliability-reservations" class="visible-false">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-4">
+              <div class="card">
+                <div class="card-header text-center bg-transparent">
+                  <h2 class="mt-2">Aggiorna disponibilità</h2>
+                </div>
+                <div class="card-body scroll">
+                  <form id="avaliabilityForm">
+                    <div class="form-group mb-3">
+                      <label for="idcamera">ID Camera:</label>
+                      <input type="text" id="idcamera" name="idcamera" class="form-control" placeholder="AB00x" required>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label for="idcamera">Inizio disponibilità:</label>
+                      <input type="date" id="begin_avaliability" name="begin_avaliability" class="form-control" required>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label for="idcamera">Fine disponibilità:</label>
+                      <input type="date" id="end_avaliability" name="end_avaliability" class="form-control" required>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label for="idcamera">Prezzo a notte:</label>
+                      <input type="number" id="price" name="price" class="form-control" required>
+                    </div>
+                    <div class="text-center">
+                      <button type="submit" class="btn btn-primary">Inserisci</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-8">
+              <div class="card container">
+                <div class="card-body scroll">
+                  <% if (disponibilita && disponibilita.length > 0) { %>
+                    <% disponibilita.forEach(disponibilita => { %>
+                      <div class="row prenotazione py-3">
+                        <!-- Colonna Immagine -->
+                        <div class="col-sm-3 d-flex align-items-center justify-content-center">
+                            <img src="<%= disponibilita.image_path %>" alt="Immagine principale" class="img-fluid rounded">
+                        </div>
+                    
+                        <!-- Colonna Contenuto -->
+                        <div class="col-sm-9 d-flex flex-column">
+                            <!-- Titolo -->
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h4 class="mb-0">
+                                    <%= disponibilita.namecamera %>
+                                </h4>
+                            </div>
+                    
+                            <!-- ID Camera -->
+                            <p class="mb-1">
+                                <i class="bi bi-door-open"></i> ID Camera: 
+                                <strong><%= disponibilita.idcamera %></strong>
+                                
+                            </p>
+                    
+                            <!-- Date Disponibilità -->
+                            <p class="mt-3 mb-1">
+                                Inizio disponibilità: 
+                                <strong><%= disponibilita.data_inizio %></strong>
+                            </p>
+                            <p class="mb-0">
+                                Fine disponibilità: 
+                                <strong><%= disponibilita.data_fine %></strong>
+                            </p>
+                            <p class="mt-3">
+                                Prezzo a notte:
+                                <strong><%=disponibilita.prezzo%>€</strong>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <%})%>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage-rooms" class="visible-false">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-4">
+              <div class="card">
+                <div class="card-header text-center bg-transparent">
+                  <h2 class="mt-2">Aggiungi una Camera</h2>
+                </div>
+                <div class="card-body scroll">
+                  <form id="roomForm" enctype="multipart/form-data">
+                    <div class="form-group mb-3">
+                      <label for="namecamera">Nome Camera:</label>
+                      <input type="text" id="namecamera" name="namecamera" class="form-control" required>
+                    </div>
+                  
+                    <div class="form-group mb-3">
+                      <label for="idcamera">ID Camera:</label>
+                      <input type="text" id="idcamera" name="idcamera" class="form-control" placeholder="AB00x" required>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                      <label for="description">Descrizione:</label>
+                      <textarea id="description" name="description" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                      <label for="description">Servizi:</label>
+                      <textarea id="services" name="services" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                      <label for="guests">Numero ospiti:</label>
+                      <input type="number" id="guests" name="guests" class="form-control" required>
+                    </div>
+                  
+                    <div class="form-group mb-3">
+                      <label for="images">Immagine Camera:</label>
+                      <input type="file" id="images" name="images" accept="image/*" class="form-control" multiple required>
+                    </div>
+                    
+                    <div class="text-center">
+                      <button type="submit" class="btn btn-primary">Aggiungi Camera</button>
+                    </div>
+                  </form>
+                  
+                </div>
+              </div>    
+            </div>
+            <div class="col-sm-8">
+              <div class="card container">
+                <div class="card-body scroll">
+                  <% if (camere && camere.length > 0) { %>
+                    <% camere.forEach(camera => { %>
+                      <div class="row prenotazione">
+                        <!-- Colonna di sinistra: immagine principale -->
+                        <div class="col-sm-3 d-flex align-items-center justify-content-center">
+                            <img src="<%=camera.image_path%>" alt="Immagine principale" class="img-fluid rounded">
+                        </div>
+                    
+                        <!-- Colonna di destra: informazioni camera -->
+                        <div class="col-sm-9 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="mb-2">
+                                    <%=camera.namecamera%>
+                                </h4>
+                                <button class="btn btn-danger btn-sm" data-idcamera="<%= camera.idcamera %>" onclick="deleteCamera(this)"> 
+                                    <i class="bi bi-trash"></i> Cancella
+                                </button>
+                                
+                            </div>
+                            
+                            <p class="text-muted mb-1">
+                                <i class="bi bi-door-open"></i> ID Camera: <strong><%=camera.idcamera%></strong>
+                            </p>
+                            <p class="mb-1">
+                                <i class="bi bi-people"></i> Numero ospiti: <strong><%=camera.guests%></strong>
+                            </p>
+                            <p class="mt-3">
+                                <i class="bi bi-list-check"></i> Servizi: <br>
+                                <span class="text-secondary">
+                                    <%= camera.services %>
+                                </span>
+                            </p>
+                            <p class="mt-3">
+                                <i class="bi bi-info-circle"></i> Descrizione: <br> 
+                                <span class="text-secondary">
+                                    <%=camera.description%>
+                                </span>
+                            </p>
+                        </div>
+                        </div>
+                    
+                <% }) %>
+                <%}%> <!--ELSE-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servizi" class="visible-false">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-4">
+              <div class="card">
+                <div class="card-header text-center bg-transparent">
+                  <h2 class="mt-2">Aggiungi servizio</h2>
+                </div>
+                <div class="card-body scroll">
+                  <form id="servicesForm">
+                    <div class="form-group mb-3">
+                        <label for="NomeServizio">Titolo servizio:</label>
+                        <input type="text" id="NomeServizio" name="NomeServizio" class="form-control" placeholder="Cucina" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="OrarioApertura">Orario di Apertura:</label>
+                        <input type="text" id="OrarioApertura" name="OrarioApertura" class="form-control" placeholder="8:00-10:00" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="Incipit">Introduzione:</label>
+                        <input type="text" id="Incipit" name="Incipit" class="form-control">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="Descrizione">Descrizione:</label>
+                        <textarea id="Descrizione" name="Descrizione" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="Costo">Costo:</label>
+                        <input type="number" id="Costo" name="Costo" class="form-control" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="images">Immagine Servizio:</label>
+                        <input type="file" id="images" name="images" accept="image/*" class="form-control" multiple>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Aggiungi Servizio</button>
+                    </div>
+                </form>
+                
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-sm-8">
+              <div class="card container">
+              <div class="card-body scroll">
+                <% if (servizi && servizi.length > 0) { %>
+                  <% servizi.forEach(servizio => { %>
+                    <div class="row prenotazione">
+                      <div class="col-sm-12 d-flex flex-column">
+                          <div class="d-flex justify-content-between align-items-center">
+                              <h4 class="mb-2">
+                                  <%=servizio.NomeServizio%>
+                              </h4>  
+                          </div>
+                          
+                          <p class="text-muted mb-1">
+                              <i class="bi bi-clock"></i> Orario Apertura: <strong><%=servizio.OrarioApertura%></strong>
+                          </p>
+                          <p class="mb-1">
+                              <i class="bi bi-people"></i> Incipit: <strong><%=servizio.Incipit%></strong>
+                          </p>
+                          <p class="mt-3">
+                              <i class="bi bi-info-circle"></i> Descrizione: <br>
+                              <span class="text-secondary">
+                                  <%= servizio.Descrizione %>
+                              </span>
+                          </p>
+                          <p class="mt-3">
+                              <i class="bi bi-cash"></i> Costo: <br> 
+                              <span class="text-secondary">
+                                  <%=servizio.Costo%>
+                              </span>
+                          </p>
+                      </div>
+                      </div>
+                  
+              <% }) %>
+              <%}%> 
+            </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>      
+      
+    </main>
+  </div>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/insertrooms.js"></script>
+  <script src="/assets/js/insertavaliability.js"></script>
+  <script src="/assets/js/insertservices.js"></script>
+  <script src="/assets/js/modal.js"></script>
+</body>
+<footer>
+  <%-include('partials/footer') %>
+</footer>
+</html>

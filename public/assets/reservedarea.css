@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Struttura del contenitore principale */
+.main-container {
+    display: flex;
+    /*min-height: 100vh;  Altezza minima del contenitore pari all'altezza della finestra */
+}
+
+/* Stile dell'aside */
+.sidebar {
+    color: black;
+    width: 250px; /* Larghezza fissa per la sidebar */
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 5px;
+}
+
+.sidebar ul li a {
+    color: black;
+    text-decoration: none;
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Stile del main */
+.content {
+    flex: 1; /* Occupa tutto lo spazio rimanente a destra dell'aside */
+    padding: 20px;
+}
+
+.list-link {
+    text-decoration: none;
+    color: inherit; /* Mantiene il colore del genitore */
+    display: block; /* Rende l’intera area del list-item cliccabile */
+}
+
+.list-link:hover {
+    text-decoration: underline; 
+}
+.visible-false {
+    display: none;
+}
+/* Stile base per il contenitore */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+  /* Stile per il titolo */
+  h2 {
+    font-size: 1.8em;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Stile per ogni prenotazione */
+  .prenotazione {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+  }
+
+  /* Intestazione della prenotazione */
+  .prenotazione h5 {
+    font-size: 1.2em;
+    color: #444;
+    margin: 0;
+  }
+
+  /* Stile per le date */
+  .date-range {
+    display: block;
+
+    font-size: 1em;
+    margin-top: 5px;
+  }
+  
+ /*display: block; /* Forza la disposizione su una riga separata */
+/*#overview-section{
+    display: block;
+}*/
+.styled-select {
+    appearance: none; /* Rimuove lo stile predefinito del browser */
+    background-color: #f0f8ff; /* Colore di sfondo */
+    border: 1px solid #007bff; /* Colore del bordo */
+    border-radius: 5px; /* Angoli arrotondati */
+    padding: 10px; /* Spaziatura interna */
+    font-size: 16px; /* Dimensione del font */
+    color: #333; /* Colore del testo */
+    transition: border-color 0.3s, background-color 0.3s; /* Transizioni per il bordo e sfondo */
+    width: 100px; /* Larghezza fissa */
+    cursor: pointer; /* Cambia il cursore */
+}
+
+/* Cambia aspetto al passaggio del mouse */
+.styled-select:hover {
+    border-color: #0056b3; /* Colore del bordo al passaggio */
+    background-color: #e6f7ff; /* Colore di sfondo al passaggio */
+}
+
+/* Stile per il placeholder */
+.styled-select option:disabled {
+    color: #aaa; /* Colore per il placeholder */
+}
+.scroll
+{
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.status-dot {
+    width: 12.5px;
+    height: 12.5px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 5px;
+}
+.paid {
+    background-color: green;
+}
+.unpaid {
+    background-color: red;
+}
+.modal {
+    display: none; /* Nasconde la modale di default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Sfondo semi-trasparente */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenuto della finestra */
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Stile per il bottone di chiusura */
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.hidden{
+    display:none;
+}
+/* mediaquery per dispositivi mobili*/
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%; /* Sidebar occupa tutta la larghezza */
+    }
+}

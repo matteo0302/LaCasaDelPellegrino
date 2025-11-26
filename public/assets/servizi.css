@@ -1,0 +1,54 @@
+.same-height /*classe usata per impostare l'altezza del footer delle card*/
+{
+    height: 200px;
+    object-fit: cover;
+}
+.align-content /*classe usata per centrare il contenuto delle immagini nel footer*/
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+a
+{
+    color: black;
+}
+@media (max-width:768px) { /*regole specifiche per dispositivi con larghezza inferiore a 768px*/
+    .align-top2 
+    {
+    margin-top: 1.5vh;
+    }
+}
+main
+{
+    font-family: Arial, Helvetica, sans-serif;
+}
+body
+{
+    background-color: #f8f9fa;
+}
+
+
+.card-footer  {
+    max-height: 225px; /* Altezza del footer */
+  display: flex;
+  overflow: hidden; /* Nasconde eventuali parti eccedenti dell'immagine */
+  padding: 0; /* Rimuove i bordi superiori e laterali */
+  width: 100%; /* L'immagine si adatta alla larghezza del contenitore */
+  height: 100%; /* L'immagine si adatta all'altezza del contenitore */
+  /*object-fit: cover; /* Assicura che l'immagine riempia il contenitore, ritagliando l'immagine se necessario */
+}
+/* Assicurati che l'immagine del carousel si adatti al contenitore */
+.carousel-item img {
+    width: 100%; /* Adatta l'immagine alla larghezza del contenitore */
+    height: 100%; /* Adatta l'immagine all'altezza del contenitore */
+    object-fit: cover; /* Copre tutto lo spazio del contenitore, ritagliando se necessario */
+    transition: transform 0.3s ease-in-out; /* Transizione per effetto fluido */
+  }
+  
+  
+  
+ 
+  
+
+  

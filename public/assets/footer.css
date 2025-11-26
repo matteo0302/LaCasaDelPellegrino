@@ -1,0 +1,23 @@
+footer /* imposto un' altezza minima al footer di 30vh e gli assegno il colore utilizzato per la navbar*/
+{
+    min-height:30vh;
+    background-color:#d9d99b;
+}
+.alignitems /*utilizzata per distanziare le sezioni del footer dal bordo superiore della navbar*/
+{
+    margin-top: 3vh;
+}
+.icon-color{ /*classe per impostare i loghi dei social su nero*/
+    fill:black;
+}
+.link{ /*classe per decorare i link del footer*/
+    color:black;
+    text-decoration: none;
+}
+
+@media (min-width: 768px) /* Stili specifici per schermi di larghezza minima di 768px */
+{
+    .aligncontent{
+       margin-left: 20vh;
+    }
+}

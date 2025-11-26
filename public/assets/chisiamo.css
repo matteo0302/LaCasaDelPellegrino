@@ -1,0 +1,35 @@
+main{
+    background-image: url('img/IMG_2092.JPG');
+    background-size: cover;
+    background-position: center;
+    min-height: 90vh; 
+    display: flex;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.link /*decorazione per il bottone nella card*/
+{
+    text-decoration: none;
+    color:black;
+}
+.align-title /*classe per allineare il titolo*/
+{
+    display: flex;
+    justify-content: center;
+    margin-top: 5vh;
+    color: #A44200;
+    font-size:60px;
+}
+@media (min-width:768px)
+{
+.placement-card-chisiamo
+    {
+    margin-top: 13vh;
+    }
+}
+@media (max-width:768px)
+{
+    .align-title
+    {
+        font-size: 40px;
+    }
+}

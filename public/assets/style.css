@@ -1,0 +1,103 @@
+ /* Stile per il bottone di ritorno */
+ .back-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px; 
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.back-btn i {
+    margin-right: 5px;
+}
+.white
+{
+    background-color:white;
+}
+
+.top /*classe per impostare una larghezza fissa alla sezione superiore con le due navigation bar*/
+{
+    min-height:10vh;
+    
+}
+.colorhead /*classe usata per colorare le navbar*/
+{
+    background-color: #d9d99b;
+}
+.background-image 
+{ /*classe usata per impostare l'immagine di sfondo della homepage, ho dovuto creare una classe perchè il file style.css viene usato in tutte le pagine*/
+    background-image: url('img/IMG_2121.JPG');
+    background-size: cover;
+    background-position: center;
+    min-height: 90vh; 
+    display: flex;
+    color: #A44200;
+}
+.bookform /*classe usata per impostare una larghezza minima ai text input in modo che venga matenuta la loro grandezza quando viene premuta*/
+{
+    max-width: 150vh;
+}
+.placementcard /*classe usata per distaziare il contenuto delle righe dalla navbar*/
+{
+    margin-top: 17vh;
+}
+.margin-right /*classe usata per distanziarsi di 1 vh dal margine destro, usata nella homepage per distanziarsi dal margine sinistro*/
+{
+    margin-right: 1vh;
+}
+.align /*classe usata in vari ambiti per distanziare l'oggetto usato dal resto della pagina*/
+{
+    margin-top: 1.5vh;
+}
+.color-button /*classe usata per impostare il colore ad un bottone*/
+{
+    background-color:#c4c464 ;
+}
+.text-center /*classe usata in varie occasioni per centrare il testo*/
+{
+    text-align: center;
+}
+.align-top /*classe usata per allineare il contenuto i varie pagine*/
+{
+    margin-top: 5vh;
+}
+.list
+{
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    padding: 10px;
+}
+
+.input-error {
+    border: 2px solid red; /* Rosso per errori */
+}
+
+.input-success {
+    border: 2px solid green; /* Verde per successi */
+}
+
+
+
+
+@media(max-width:768px)
+{
+    .placementcard
+    {
+        margin-top: 5vh;
+    }
+    /*.bookform
+    {
+        max-width: 10vh;
+    }*/
+}
+@media (min-width:768px) {
+    .align-paragraph
+{
+    margin-left: 5vh;
+}
+}

@@ -1,0 +1,36 @@
+
+<h3 >Risultati della ricerca:</h3>
+<% if (prenotazioni.length > 0) { %>
+    <ul class="list-group">
+        <div class="row mt-2">
+        <% prenotazioni.forEach(prenotazione => { %>
+            <div class="col-sm-4">
+                <div class="card">
+                  <div class="card-header">
+                    <h2><%= prenotazione.namecamera%></h2>
+                    <h5>Prenotazione n.<%= prenotazione.idprenotazione %></h5>
+                  </div>
+                  <div class="card-body ms-1">
+                <span class="date-range">
+                  <b>Check-in:</b> <%= prenotazione.datachk_in %>
+                </span>
+                <span class="date-range ">
+                <b>Check-out:</b> <%= prenotazione.datachk_out %>
+                </span>
+                <span class="date-range">
+                  Stato pagamento: <span class="status-dot <%= prenotazione.pagato ? 'paid' : 'unpaid' %>"></span>
+                </span>
+                
+                </div>
+              </div>
+              </div>
+            </div>
+        <% }) %>
+    </ul>
+<% } else { %>
+    <p class="text-warning">Nessuna prenotazione trovata.</p>
+<% } %>
+
+
+
+
